@@ -1,0 +1,30 @@
+@sb = https://vvrrxhtebxbbubkrhsox.supabase.co
+@api = http://localhost:3000
+
+
+# add new product , the role  is admin
+POST {{api}}/products/create
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "categoryId": "1",
+  "name": "Pistachio Latte",
+  "description": "Our signature pistachio sauce mixed with italian latte",
+  "base_price": 29000,
+  "image": "http://images-mock.jpg",
+  "variants": [
+    {
+      "label": "Small",
+      "price_delta": 0
+    },
+    {
+      "label": "Medium",
+      "price_delta": 5000
+    },
+    {
+      "label": "Large",
+      "price_delta": 7000
+    }
+  ]
+}

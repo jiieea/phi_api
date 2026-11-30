@@ -20,10 +20,10 @@ export type DiscountContext = {
   paidOrderCount: number; // paid orders so far
 };
 
-// determine what day today , 1 = monday , 7 = sunday
+// determine what day is today , 1 = monday , 7 = sunday
 const WIB_OFFSET_MS = 7 * 60 * 60 * 1000; //Jakarta is UTC+7, no daylight saving
 export const isoWeekDayWIB = (d: Date): number => {
-  const day = new Date(d.getDate() + WIB_OFFSET_MS).getUTCDay(); // 0 = Sunday
+  const day = new Date(d.getTime() + WIB_OFFSET_MS).getUTCDay(); // 0 = Sunday
   return day === 0 ? 7 : day;
 };
 
@@ -48,6 +48,8 @@ export const applies = (
       const days = p.newMemberDays ?? 30; // default 30
       const ageMs = context.now.getTime() - context.memberSince.getTime();
       return context.paidOrderCount === 0 && ageMs <= days * 86_400_000;
+    default:
+      throw new Error(`Unknown promo rule ${p.rule}`);
   }
 };
 

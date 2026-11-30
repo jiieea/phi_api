@@ -2,8 +2,8 @@
 import {
   DiscountInput,
   calculateBestDiscount,
+  isoWeekDayWIB,
 } from './discount-engine.js';
-
 const base = { isActive: true } as const;
 const monday15: DiscountInput = {
   ...base,
@@ -74,7 +74,7 @@ it('Member who already ordered got no discount ', () => {
 
 // fixed discount never exceeds subtotal
 it('fixed discount never exceeds subtotal', () => {
-  const bg : DiscountInput = {
+  const bg: DiscountInput = {
     ...base,
     id: 'f',
     name: 'big',
@@ -83,13 +83,15 @@ it('fixed discount never exceeds subtotal', () => {
     type: 'FIXED',
     weekday: 1,
   };
-  expect(calculateBestDiscount([bg] , context(mondayNoon)).total).toBe(0)
+  expect(calculateBestDiscount([bg], context(mondayNoon)).total).toBe(0);
 });
 
 it('inactive promo ignored; empty list gives no discount', () => {
   expect(
-    calculateBestDiscount([{ ...monday15, isActive: false }], context(mondayNoon))
-      .discount,
+    calculateBestDiscount(
+      [{ ...monday15, isActive: false }],
+      context(mondayNoon),
+    ).discount,
   ).toBe(0);
   expect(calculateBestDiscount([], context(mondayNoon)).total).toBe(100_000);
 });
